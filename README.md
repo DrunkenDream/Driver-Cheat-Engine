@@ -1,4 +1,4 @@
-# Driver-Cheat-Engine
+# Driver-Cheat-Engine    如有侵权，请原作者联系我删除谢谢，修改仅避开检测点，勿商用和售卖，违者必究
 一个可以帮助你逆向的工具
 原作者：Dark Byte  
 修改：DrunkenDream  
