@@ -1,0 +1,83 @@
+;
+; Kitty_Lovely_Dr64.inf
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%ManufacturerName%
+CatalogFile=Kitty_Lovely_Dr64.cat
+DriverVer = 06/15/2025,1.40.14.537
+PnpLockdwon=1
+
+[DestinationDirs]
+DefaultDestDir = 12
+Kitty_Lovely_Dr64_Device_CoInstaller_CopyFiles = 11
+
+; ================= Class section =====================
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+Kitty_Lovely_Dr64.sys  = 1,,
+;
+
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64
+
+[Standard.NTamd64]
+%Kitty_Lovely_Dr64.DeviceDesc%=Kitty_Lovely_Dr64_Device, Root\Kitty_Lovely_Dr64 ; TODO: edit hw-id
+
+[Kitty_Lovely_Dr64_Device.NT]
+CopyFiles=Drivers_Dir
+
+[Drivers_Dir]
+Kitty_Lovely_Dr64.sys
+
+;-------------- Service installation
+[Kitty_Lovely_Dr64_Device.NT.Services]
+AddService = Kitty_Lovely_Dr64,%SPSVCINST_ASSOCSERVICE%, Kitty_Lovely_Dr64_Service_Inst
+
+; -------------- Kitty_Lovely_Dr64 driver install sections
+[Kitty_Lovely_Dr64_Service_Inst]
+DisplayName    = %Kitty_Lovely_Dr64.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\Kitty_Lovely_Dr64.sys
+
+;
+;--- Kitty_Lovely_Dr64_Device Coinstaller installation ------
+;
+
+[Kitty_Lovely_Dr64_Device.NT.CoInstallers]
+AddReg=Kitty_Lovely_Dr64_Device_CoInstaller_AddReg
+CopyFiles=Kitty_Lovely_Dr64_Device_CoInstaller_CopyFiles
+
+[Kitty_Lovely_Dr64_Device_CoInstaller_AddReg]
+;
+
+
+[Kitty_Lovely_Dr64_Device_CoInstaller_CopyFiles]
+;
+
+
+[Kitty_Lovely_Dr64_Device.NT.Wdf]
+KmdfService =  Kitty_Lovely_Dr64, Kitty_Lovely_Dr64_wdfsect
+[Kitty_Lovely_Dr64_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+ManufacturerName="Kitty_Lovely_Dr64" ;TODO: Replace with your manufacturer name
+ClassName="System" ; TODO: edit ClassName
+DiskName = "Kitty_Lovely_Dr64 Installation Disk"
+Kitty_Lovely_Dr64.DeviceDesc = "Kitty_Lovely_Dr64 Device"
+Kitty_Lovely_Dr64.SVCDESC = "Kitty_Lovely_Dr64 Service"

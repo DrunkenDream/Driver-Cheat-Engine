@@ -1,0 +1,83 @@
+;
+; Drunken_Dream_PrivateEngine64.inf
+;
+
+[Version]
+PnpLockdwon=1
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%ManufacturerName%
+CatalogFile=Drunken_Dream_PrivateEngine64.cat
+DriverVer = 08/27/2024,23.50.33.795
+
+[DestinationDirs]
+DefaultDestDir = 12
+Drunken_Dream_PrivateEngine64_Device_CoInstaller_CopyFiles = 11
+
+; ================= Class section =====================
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+Drunken_Dream_PrivateEngine64.sys  = 1,,
+;
+
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64
+
+[Standard.NTamd64]
+%Drunken_Dream_PrivateEngine64.DeviceDesc%=Drunken_Dream_PrivateEngine64_Device, Root\Drunken_Dream_PrivateEngine64 ; TODO: edit hw-id
+
+[Drunken_Dream_PrivateEngine64_Device.NT]
+CopyFiles=Drivers_Dir
+
+[Drivers_Dir]
+Drunken_Dream_PrivateEngine64.sys
+
+;-------------- Service installation
+[Drunken_Dream_PrivateEngine64_Device.NT.Services]
+AddService = Drunken_Dream_PrivateEngine64,%SPSVCINST_ASSOCSERVICE%, Drunken_Dream_PrivateEngine64_Service_Inst
+
+; -------------- Drunken_Dream_PrivateEngine64 driver install sections
+[Drunken_Dream_PrivateEngine64_Service_Inst]
+DisplayName    = %Drunken_Dream_PrivateEngine64.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\Drunken_Dream_PrivateEngine64.sys
+
+;
+;--- Drunken_Dream_PrivateEngine64_Device Coinstaller installation ------
+;
+
+[Drunken_Dream_PrivateEngine64_Device.NT.CoInstallers]
+AddReg=Drunken_Dream_PrivateEngine64_Device_CoInstaller_AddReg
+CopyFiles=Drunken_Dream_PrivateEngine64_Device_CoInstaller_CopyFiles
+
+[Drunken_Dream_PrivateEngine64_Device_CoInstaller_AddReg]
+;
+
+
+[Drunken_Dream_PrivateEngine64_Device_CoInstaller_CopyFiles]
+;
+
+
+[Drunken_Dream_PrivateEngine64_Device.NT.Wdf]
+KmdfService =  Drunken_Dream_PrivateEngine64, Drunken_Dream_PrivateEngine64_wdfsect
+[Drunken_Dream_PrivateEngine64_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+ManufacturerName="Drunken_Dream_PrivateEngine64" ;TODO: Replace with your manufacturer name
+ClassName="System" ; TODO: edit ClassName
+DiskName = "Drunken_Dream_PrivateEngine64 Installation Disk"
+Drunken_Dream_PrivateEngine64.DeviceDesc = "Drunken_Dream_PrivateEngine64 Device"
+Drunken_Dream_PrivateEngine64.SVCDESC = "Drunken_Dream_PrivateEngine64 Service"
